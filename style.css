@@ -1,0 +1,352 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --degree1: 0deg;
+    --degree2: 0deg;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #000;
+    overflow-x: hidden;
+}
+
+/* ==================== Navigation ==================== */
+nav {
+    background-color: black;
+    height: 60px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 5;
+    border-bottom: 1px solid rgb(0, 0, 255);
+}
+
+nav ul {
+    /* height: 100%; */
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 8px;
+}
+
+nav li {
+    height: 100%;
+    display: flex;
+}
+
+/* .li1:hover, .li2:hover{
+    background: radial-gradient(rgba(255, 255, 255, 0.6),rgba(255, 255, 255, 0.304), black);
+} */
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    margin-left: 6px;
+    margin-right: 6px;
+    font-size: 16px;
+    /* height: 100%;
+    display: flex;
+    align-items: center; */
+}
+
+.aaryan {
+    font-size: 13px;
+    color: silver;
+    margin-left: 37px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* ==================== Moving Logo ==================== */
+.moving-wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    animation: moveLogo 2s ease 1s forwards;
+}
+
+.shiny-text {
+    opacity: 0;
+    font-size: 60px;
+    font-weight: bold;
+    background: linear-gradient(120deg,
+            #cfcfcf 0%,
+            #f5f5f5 20%,
+            #9e9e9e 40%,
+            #ffffff 50%,
+            #9e9e9e 60%,
+            #e0e0e0 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow:
+        1px 1px 2px rgba(0, 0, 0, 0, 4),
+        0 0 5px rgba(255, 255, 255, 0.4);
+    animation: shine 3s linear infinite, op 1s linear forwards;
+}
+
+@keyframes shine {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes op {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes moveLogo {
+    from {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        top: -15px;
+        left: -60px;
+        transform: translate(0, 0) scale(0.35);
+    }
+}
+
+/* ==================== Curtains ==================== */
+.curtain1 {
+    z-index: 10;
+    background-color: black;
+    height: 70vh;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    animation: curtainUp 1.5s ease-in-out 1.5s forwards;
+}
+
+.curtain2 {
+    z-index: 10;
+    background-color: black;
+    position: fixed;
+    bottom: 0;
+    height: 30vh;
+    width: 100%;
+    animation: curtainDown 1.5s ease-in-out 1.5s forwards;
+}
+
+@keyframes curtainUp {
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes curtainDown {
+    to {
+        transform: translateY(100%);
+    }
+}
+
+/* ==================== Content ==================== */
+.sec1 {
+    height: 100vh;
+    width: 100%;
+    background: url("Cat-Window.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.sec2 {
+    color: white;
+}
+
+@media screen and (max-width:360px) {
+    .aaryan {
+        margin-left: 32px;
+        margin-top: 27px;
+    }
+
+    @keyframes moveLogo {
+        to {
+            top: -10px;
+            left: -60px;
+            transform: translate(0, 0) scale(0.35);
+        }
+    }
+}
+
+.lidiv1 {
+    position: relative;
+}
+
+.lidiv1::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(from var(--degree1), rgb(0, 255, 0), transparent 70%);
+    position: absolute;
+    bottom: -1.5px;
+    left: 0;
+    z-index: -5;
+    animation: rotate1 4s linear infinite;
+}
+
+.lidiv1::before {
+    content: "";
+    display: block;
+    width: 93%;
+    height: 93%;
+    background-color: black;
+    position: absolute;
+    bottom: -0.5px;
+    left: 2px;
+    z-index: -1;
+}
+
+@property --degree1 {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes rotate1 {
+    to {
+        --degree1: 360deg;
+    }
+}
+
+.lidiv2 {
+    position: relative;
+}
+
+.lidiv2::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(from var(--degree2), rgb(0, 255, 0), transparent 70%);
+    position: absolute;
+    bottom: -1.5px;
+    left: 0;
+    z-index: -5;
+    animation: rotate2 4s linear infinite;
+}
+
+.lidiv2::before {
+    content: "";
+    display: block;
+    width: 93%;
+    height: 93%;
+    background-color: black;
+    position: absolute;
+    bottom: -0.5px;
+    left: 2px;
+    z-index: -1;
+}
+
+@property --degree2 {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes rotate2 {
+    to {
+        --degree2: 360deg;
+    }
+}
+
+.sec2 img {
+    margin-top: 20px;
+    height: 300px;
+    border-radius: 13px;
+}
+
+.sec2img {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-text {
+    margin: 15px 15px 50px 15px;
+}
+
+.span1 {
+    color: rgb(153, 255, 0);
+}
+
+.sec2 p {
+    color: gray;
+}
+
+.sec2 {
+    scroll-margin-top: 60px;
+    padding-bottom: 100px;
+}
+
+@media screen and (min-width:860px) {
+    .hero-text {
+        width: 600px;
+        margin: 95px 200px 50px 0;
+    }
+
+    .sec2 {
+        display: flex;
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    animation: anim 1s ease-out forwards;
+}
+
+@keyframes anim {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.span1::after {
+    content: "|";
+    color: rgb(153, 255, 0);
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.sec3 {
+    color: gray;
+    padding: 20px;
+}
+
+body::selection {
+    color: #00FF00;
+    background-color: rgb(0, 0, 255);
+}
+
+html {
+    scroll-behavior: smooth;
+}
