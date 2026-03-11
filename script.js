@@ -46,3 +46,33 @@ function typeEffect() {
 }
 
 typeEffect();
+
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+const menu = document.querySelector(".menu");
+const toggle = document.querySelector(".toggle");
+const toggleIcon = toggle.querySelector("ion-icon");
+
+const openSound = new Audio('mixkit-page-forward-single-chime-1107.wav');
+const closeSound = new Audio('mixkit-click-error-1110.wav');
+
+toggle.addEventListener("click", () => {
+    const isOpening = !menu.classList.contains("active");
+
+    menu.classList.toggle("active");
+
+    if (isOpening) {
+        toggleIcon.setAttribute("name", "close-outline");
+
+        openSound.currentTime = 0;
+        openSound.play();
+        if (navigator.vibrate) navigator.vibrate(50);
+    } else {
+        toggleIcon.setAttribute("name", "share-social");
+
+        closeSound.currentTime = 0;
+        closeSound.play();
+        if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
+    }
+});
+
