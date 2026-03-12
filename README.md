@@ -1,6 +1,6 @@
 <div align="center">
 
-# 👋 Hi, I'm Aadarsh!
+# 👋 Hi, I'm Aadarsh Aaryan!
 ### 🚀 Full-Stack Developer | Problem Solver | Open Source Enthusiast
 
 ---
