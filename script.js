@@ -76,3 +76,14 @@ toggle.addEventListener("click", () => {
     }
 });
 
+document.getElementById("sorry1").addEventListener("click", (event) => {
+    event.preventDefault();
+
+    alert("Sorry!! try to contact with me except through Facebook & Whatsapp");
+});
+
+document.getElementById("sorry2").addEventListener("click", (event) => {
+    event.preventDefault();
+
+    alert("Sorry!! try to contact with me except through Facebook & Whatsapp");
+});
