@@ -35,9 +35,9 @@ I am a developer who believes in **consistency over intensity**. My recent miles
 ---
 
 ### 📫 Let's Connect!
-* **Portfolio:** [Check out my work](https://github.com/aadarshaaryan/portfolio)
-* **Email:** [your-email@example.com]
-* **LinkedIn:** [In/your-username]
+* **Portfolio:** [Check out my work](https://aadarshaaryan.github.io/portfolio)
+* **Scial Media:** [instagram](www.instagram.com/aadarshaaryan.official)
+* **LinkedIn:** [Visit](https://in.linkedin.com/in/aadarsh-aaryan-12238a3b5)
 
 ---
 <div align="center">
