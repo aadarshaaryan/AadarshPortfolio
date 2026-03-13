@@ -486,3 +486,7 @@ footer .copyright a {
         }
     }
 }
+
+footer a:hover{
+    color: #00FF00;
+}
